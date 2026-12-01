@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{CSRF_TOKEN}}">
+  <title>Common Ground</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Common Ground</h1>
+      <p class="tagline">Two moods. One movie night.</p>
+    </header>
+
+    <p id="mode-banner" class="banner" hidden></p>
+
+    <section class="players">
+      <div class="player">
+        <label for="mood-1" class="visually-hidden">Player 1's mood</label>
+        <textarea id="mood-1" rows="4" maxlength="240" autocomplete="off"
+                  placeholder="Player 1 is in the mood for..."></textarea>
+        <div class="player-footer">
+          <span id="counter-1" class="counter">0 / 240</span>
+          <button type="button" id="submit-1" class="submit" disabled>Submit</button>
+        </div>
+      </div>
+
+      <div class="player">
+        <label for="mood-2" class="visually-hidden">Player 2's mood</label>
+        <textarea id="mood-2" rows="4" maxlength="240" autocomplete="off"
+                  placeholder="Player 2 is in the mood for..."></textarea>
+        <div class="player-footer">
+          <span id="counter-2" class="counter">0 / 240</span>
+          <button type="button" id="submit-2" class="submit" disabled>Submit</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="find" class="find" hidden>Find our common ground</button>
+      <p id="quota" class="quota" aria-live="polite"></p>
+    </div>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <h2>Tonight's picks</h2>
+      <ol id="results-list"></ol>
+      <button type="button" id="start-over" class="secondary">Start over</button>
+    </section>
+  </main>
+</body>
+</html>
